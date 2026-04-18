@@ -1,5 +1,8 @@
+import { h } from 'koishi'
 import { Context, Schema } from 'koishi'
 import {} from 'koishi-plugin-adapter-onebot'
+import path from 'node:path'
+import fs from 'node:fs'
 
 export const name = 'haz-fuck'
 
@@ -25,42 +28,45 @@ export const Config: Schema<Config> = Schema.object({
   )
     .role('table')
     .description('命令与媒体文件的映射表')
-    .default([]),
+    .default([
+      {
+        commandname: 'fuck',
+        url: 'http://sh-aliyun2.vincentzyu233.cn:55555/haz-fuck/哈子的Fuck.mp3',
+        type: 'h.audio',
+        enabled: true,
+      },
+      {
+        commandname: 'fuck-gif',
+        url: 'http://sh-aliyun2.vincentzyu233.cn:55555/haz-fuck/哈子的fuck_small.gif',
+        type: 'h.image',
+        enabled: true,
+      },
+      {
+        commandname: 'fuck-视频',
+        url: 'http://sh-aliyun2.vincentzyu233.cn:55555/haz-fuck/哈子的fuck.mp4',
+        type: 'h.video',
+        enabled: true,
+      },
+    ]),
 })
 
 export function apply(ctx: Context, config: Config) {
-  for const entry of config.entries {
+
+  // 媒体发送指令
+  for (const entry of config.entries) {
     if (!entry.enabled) continue
 
     ctx.command(entry.commandname)
       .action(async ({ session }) => {
-        // 根据type决定OneBot消息类型
-        let type: string
-        switch (entry.type) {
-          case 'h.audio':
-            type = 'record'
-            break
-          case 'h.video':
-            type = 'video'
-            break
-          case 'h.image':
-            type = 'image'
-            break
-          default:
-            type = 'record' // 默认当作音频处理
+        let msg: string
+        if (entry.type === 'h.audio') {
+          msg = `${h.audio(entry.url)}`
+        } else if (entry.type === 'h.video') {
+          msg = `${h.video(entry.url)}`
+        } else {
+          msg = `${h.quote(session?.messageId)}${h.image(entry.url)}`
         }
-
-        await session.onebot._request('send_group_msg', {
-          group_id: session.channelId,
-          message: [
-            {
-              type,
-              data: {
-                file: entry.url,
-              },
-            },
-          ],
-        })
+        await session?.send(msg)
       })
   }
 }
