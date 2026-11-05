@@ -1,7 +1,7 @@
 {
   "name": "koishi-plugin-haz-fuck",
   "description": "haz de fuck",
-  "version": "0.1.1",
+  "version": "0.2.0+20261105",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [

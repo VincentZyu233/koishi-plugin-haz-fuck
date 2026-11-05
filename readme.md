@@ -1,5 +1,3 @@
-# koishi-plugin-haz-fuck
+# **法克！**
 
-[![npm](https://img.shields.io/npm/v/koishi-plugin-haz-fuck?style=flat-square)](https://www.npmjs.com/package/koishi-plugin-haz-fuck)
-
-haz de fuck
+![法克！](./doc/images/哈子的fuck_small.gif)
