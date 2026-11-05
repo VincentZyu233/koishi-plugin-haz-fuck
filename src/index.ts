@@ -31,19 +31,25 @@ export const Config: Schema<Config> = Schema.object({
     .default([
       {
         commandname: 'fuck',
-        url: 'http://sh-aliyun2.vincentzyu233.cn:55555/haz-fuck/哈子的Fuck.mp3',
+        url: 'https://gitee.com/vincent-zyu/koishi-plugin-haz-fuck/releases/download/fuck/%E5%93%88%E5%AD%90%E7%9A%84fuck_short.mp3',
+        type: 'h.audio',
+        enabled: true,
+      },
+      {
+        commandname: 'fuck-语音',
+        url: 'https://gitee.com/vincent-zyu/koishi-plugin-haz-fuck/releases/download/fuck/%E5%93%88%E5%AD%90%E7%9A%84Fuck.mp3',
         type: 'h.audio',
         enabled: true,
       },
       {
         commandname: 'fuck-gif',
-        url: 'http://sh-aliyun2.vincentzyu233.cn:55555/haz-fuck/哈子的fuck_small.gif',
+        url: 'https://gitee.com/vincent-zyu/koishi-plugin-haz-fuck/releases/download/fuck/%E5%93%88%E5%AD%90%E7%9A%84fuck_small.gif',
         type: 'h.image',
         enabled: true,
       },
       {
         commandname: 'fuck-视频',
-        url: 'http://sh-aliyun2.vincentzyu233.cn:55555/haz-fuck/哈子的fuck.mp4',
+        url: 'https://gitee.com/vincent-zyu/koishi-plugin-haz-fuck/releases/download/fuck/%E5%93%88%E5%AD%90%E7%9A%84fuck.mp4',
         type: 'h.video',
         enabled: true,
       },
