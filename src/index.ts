@@ -53,6 +53,12 @@ export const Config: Schema<Config> = Schema.object({
         type: 'h.video',
         enabled: true,
       },
+      {
+        commandname: 'fuck-老男孩',
+        url: 'https://gitee.com/vincent-zyu/koishi-plugin-haz-fuck/releases/download/fuck/%E5%93%88%E5%AD%90%E7%9A%84fuck-%E8%80%81%E7%94%B7%E5%AD%A9dj%E7%89%88BGM.mp4',
+        type: 'h.video',
+        enabled: true,
+      },
     ]),
 })
 
