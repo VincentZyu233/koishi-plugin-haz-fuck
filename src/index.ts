@@ -7,6 +7,7 @@ import fs from 'node:fs'
 export const name = 'haz-fuck'
 
 export interface Config {
+  listCommandName: string
   entries: Array<{
     commandname: string
     url: string
@@ -16,6 +17,7 @@ export interface Config {
 }
 
 export const Config: Schema<Config> = Schema.object({
+  listCommandName: Schema.string().description('列出所有指令的指令名').default('fucklist'),
   entries: Schema.array(
     Schema.object({
       commandname: Schema.string().description('指令名，例如：fuck'),
@@ -59,10 +61,26 @@ export const Config: Schema<Config> = Schema.object({
         type: 'h.video',
         enabled: true,
       },
+      {
+        commandname: 'fuck-老男孩-一半原生',
+        url: 'https://gitee.com/vincent-zyu/koishi-plugin-haz-fuck/releases/download/fuck/%E5%93%88%E5%AD%90%E7%9A%84fuck-%E8%80%81%E7%94%B7%E5%AD%A9-%E4%B8%80%E5%8D%8A%E5%8E%9F%E7%94%9F.mp4',
+        type: 'h.video',
+        enabled: true,
+      },
     ]),
 })
 
 export function apply(ctx: Context, config: Config) {
+
+  // 列出所有媒体指令
+  ctx.command(config.listCommandName, '列出所有 fuck 系列指令')
+    .alias('fuck-list')
+    .action(async ({ session }) => {
+      const lines = config.entries
+        .filter(entry => entry.enabled)
+        .map(entry => `${entry.commandname} - ${entry.type}`)
+      await session?.send(lines.join('\n'))
+    })
 
   // 媒体发送指令
   for (const entry of config.entries) {
