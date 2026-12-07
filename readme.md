@@ -5,8 +5,6 @@
 
 haz de fuck
 
-一个 [Koishi](https://koishi.chat) 机器人插件，注册一组「fuck 系列多媒体指令」，发送哈子的语音 / 动图 / 视频等媒体资产。
-
 ## 指令列表
 
 | 指令 | 类型 | 说明 |
@@ -23,19 +21,17 @@ haz de fuck
 
 > 指令名、媒体 URL 均可在插件配置中修改；`fucklist` / `fuck-list` 可列出全部已启用指令。
 
-## 安装
+## 预览
 
-在 Koishi 市场搜索 `haz-fuck`，或：
+### 哈子的 fuck
 
-```bash
-npm i koishi-plugin-haz-fuck
-```
+![哈子的fuck](./doc/images/哈子的fuck_small.gif)
+
+### Danking 鸟狙（先过中门，再谈未来）
+
+![Danking鸟狙](./doc/images/哈子的danking鸟狙.gif)
 
 ## 媒体资产
 
 媒体文件托管在 Gitee Release：  
 https://gitee.com/vincent-zyu/koishi-plugin-haz-fuck/releases/tag/fuck
-
-## License
-
-[MIT](./LICENSE)
